@@ -2,6 +2,8 @@
 
 Built for **NexusAI Task 1**: a Retrieval-Augmented Generation (RAG) system that answers queries strictly from the 25-document Panama Papers & ICIJ Offshore Leaks starter corpus, provides verifiable inline `[docXXX]` citations, and explicitly abstains when evidence is insufficient.
 
+**Demo Video:** [Watch the Walkthrough](https://drive.google.com/file/d/1jFxVBY0fg_mHHdsyGlubT1MklV1gYJGu/view?usp=sharing)
+
 ## Architecture
 - **Ingestion & Chunking (`backend/ingest.py`)**: Parses all 25 UTF-8 documents + `metadata.csv`, strips raw URLs from semantic text while preserving `document_id`, `title`, `reference_date`, `document_type`, and `source_urls`, and splits via `RecursiveCharacterTextSplitter` (`chunk_size=500`, `chunk_overlap=100`).
 - **Retrieval (`backend/retriever.py`)**:
