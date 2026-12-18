@@ -10,6 +10,7 @@ __pycache__/
 *.pyo
 .pytest_cache/
 data/index/
+task1/data/index/
 task2/data/index/
 
 # Node / Frontend
