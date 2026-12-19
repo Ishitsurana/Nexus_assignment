@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus // Multi-Hop Investigation Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Instrument Serif"', "Georgia", "serif"],
+              sans: ['"Inter"', "system-ui", "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+            colors: {
+              cream: "#F5F4EE",
+              surface: "#FFFFFF",
+              tealDeep: "#0B3B3C",
+              tealDark: "#072829",
+              tealSoft: "#D6E8E6",
+              ink: "#0F1E1E",
+              muted: "#526464",
+              hairline: "#DCE0DB",
+              coral: "#D96B43",
+              coralSoft: "#FBECE6",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #f5f4ee;
+        color: #0f1e1e;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      @keyframes pulseFlow {
+        0%, 100% { stroke-dashoffset: 24; opacity: 0.55; }
+        50% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      .trace-active {
+        stroke-dasharray: 6 6;
+        animation: pulseFlow 1.6s linear infinite;
+      }
+      .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: #c5ccc7; border-radius: 3px; }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-tealSoft selection:text-tealDeep">
+    <div id="root"></div>
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

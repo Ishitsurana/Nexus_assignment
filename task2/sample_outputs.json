@@ -1,0 +1,381 @@
+[
+  {
+    "query_id": "MQ01",
+    "question_type": "inference_query",
+    "expected_answer": "Sam Bankman-Fried",
+    "expected_doc_ids": [
+      "doc_005",
+      "doc_020",
+      "doc_008"
+    ],
+    "result": {
+      "query": "Who is the individual associated with the cryptocurrency industry facing a criminal trial on fraud and conspiracy charges, as reported by both The Verge and TechCrunch, and is accused by prosecutors of committing fraud for personal gain?",
+      "answer": "The individual is **Sam Bankman‑Fried**, the founder of the failed cryptocurrency exchange FTX. He is on trial for multiple fraud and conspiracy counts, and prosecutors say he misappropriated customer funds for his own benefit [doc_005] [doc_020].",
+      "abstained": false,
+      "total_hops": 4,
+      "latency_ms": 46303,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "search_documents",
+          "args": {
+            "query": "The Verge crypto criminal trial fraud conspiracy personal gain prosecutors accused",
+            "top_k": 5
+          },
+          "docs_found": [
+            "doc_005",
+            "doc_050"
+          ],
+          "output_preview": "[doc_005] (score=0.5916) | Title: The FTX trial is bigger than Sam Bankman-Fried | Source: The Verge | Date: 2023-09-28T12:00:00+00:00 Passage: Because he was so successful at this kind of public relations, his fall from grace was another mark against an industry that was already roiled by bankruptcies and scandals. So..."
+        },
+        {
+          "step": 2,
+          "tool": "search_documents",
+          "args": {
+            "query": "TechCrunch crypto criminal trial fraud conspiracy personal gain prosecutors",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_005",
+            "doc_020",
+            "doc_093",
+            "doc_061",
+            "doc_119"
+          ],
+          "output_preview": "[doc_005] (score=0.605) | Title: The FTX trial is bigger than Sam Bankman-Fried | Source: The Verge | Date: 2023-09-28T12:00:00+00:00 Passage: Because he was so successful at this kind of public relations, his fall from grace was another mark against an industry that was already roiled by bankruptcies and scandals. Som..."
+        },
+        {
+          "step": 3,
+          "tool": "read_document",
+          "args": {
+            "doc_id": "doc_005"
+          },
+          "docs_found": [
+            "doc_005"
+          ],
+          "output_preview": "[doc_005] Title: The FTX trial is bigger than Sam Bankman-Fried Source: The Verge | Published: 2023-09-28T12:00:00+00:00 | Category: technology URL: https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto  The trial of Sam Bankman-Fried is likely to be more consequential than just whethe..."
+        },
+        {
+          "step": 4,
+          "tool": "read_document",
+          "args": {
+            "doc_id": "doc_020"
+          },
+          "docs_found": [
+            "doc_020"
+          ],
+          "output_preview": "[doc_020] Title: SBF’s trial starts soon, but how did he — and FTX — get here? Source: TechCrunch | Published: 2023-10-01T14:00:29+00:00 | Category: technology URL: https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/  SBF’s trial has started, this is how he and FTX got here  The highly anticipated criminal trial fo..."
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "doc_005",
+          "title": "The FTX trial is bigger than Sam Bankman-Fried",
+          "source": "The Verge",
+          "published_at": "2023-09-28T12:00:00+00:00",
+          "url": "https://www.theverge.com/2023/9/28/23893269/ftx-sam-bankman-fried-trial-evidence-crypto"
+        },
+        {
+          "doc_id": "doc_020",
+          "title": "SBF’s trial starts soon, but how did he — and FTX — get here?",
+          "source": "TechCrunch",
+          "published_at": "2023-10-01T14:00:29+00:00",
+          "url": "https://techcrunch.com/2023/10/01/ftx-lawsuit-timeline/"
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "MQ04",
+    "question_type": "comparison_query",
+    "expected_answer": "Yes",
+    "expected_doc_ids": [
+      "doc_045",
+      "doc_007"
+    ],
+    "result": {
+      "query": "Do the TechCrunch article on software companies and the Hacker News article on The Epoch Times both report an increase in revenue related to payment and subscription models, respectively?",
+      "answer": "The TechCrunch story about Rainforest and software companies does **not** give a concrete revenue‑increase figure for those companies. It notes that software firms “just want to be able to accept payments and generate more revenue from being able to do so,” but it does not report that they have actually seen a rise in revenue [doc_045].\n\nThe Hacker News article on The Epoch Times explicitly reports a jump in subscription revenue – from “nearly $7 million in 2019” to “$76 million in 2021” (and overall revenue up 685 % to $122 million) [doc_007].\n\n**Answer:**  \n- The TechCrunch article does **not** report an increase in revenue related to payment models.  \n- The Hacker News article **does** report a substantial increase in subscription‑model revenue.",
+      "abstained": false,
+      "total_hops": 5,
+      "latency_ms": 105535,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "search_documents",
+          "args": {
+            "query": "TechCrunch software companies payment revenue increase",
+            "top_k": 5
+          },
+          "docs_found": [
+            "doc_045"
+          ],
+          "output_preview": "[doc_045] (score=0.6038) | Title: Here’s how Rainforest, a budding Stripe rival, aims to win over software companies | Source: TechCrunch | Date: 2023-10-08T14:16:01+00:00 Passage: Stitch raises $25M Series A extension led by Ribbit Capital, increasing the round’s total to $46M  Resy and Eater co-founder raises $24M fo..."
+        },
+        {
+          "step": 2,
+          "tool": "read_document",
+          "args": {
+            "doc_id": "doc_045"
+          },
+          "docs_found": [
+            "doc_045"
+          ],
+          "output_preview": "[doc_045] Title: Here’s how Rainforest, a budding Stripe rival, aims to win over software companies Source: TechCrunch | Published: 2023-10-08T14:16:01+00:00 | Category: technology URL: https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies..."
+        },
+        {
+          "step": 3,
+          "tool": "search_documents",
+          "args": {
+            "query": "TechCrunch software companies revenue increase payments",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_045"
+          ],
+          "output_preview": "[doc_045] (score=0.5953) | Title: Here’s how Rainforest, a budding Stripe rival, aims to win over software companies | Source: TechCrunch | Date: 2023-10-08T14:16:01+00:00 Passage: . In an interview with TechCrunch, CEO and co-founder Joshua Silver respectfully disagreed with a16z general partner Angela Strange about h..."
+        },
+        {
+          "step": 4,
+          "tool": "search_documents",
+          "args": {
+            "query": "Rainforest revenue increase",
+            "top_k": 5
+          },
+          "docs_found": [
+            "doc_045"
+          ],
+          "output_preview": "[doc_045] (score=0.6595) | Title: Here’s how Rainforest, a budding Stripe rival, aims to win over software companies | Source: TechCrunch | Date: 2023-10-08T14:16:01+00:00 Passage: “CRED grew its operating revenue by a staggering 255% to $168.1 million in the financial year ending March as the fintech startup, which ga..."
+        },
+        {
+          "step": 5,
+          "tool": "search_documents",
+          "args": {
+            "query": "Hacker News The Epoch Times subscription revenue increase",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_007",
+            "doc_049"
+          ],
+          "output_preview": "[doc_007] (score=0.6529) | Title: How the conspiracy-fueled Epoch Times went mainstream and made millions | Source: Hacker News | Date: 2023-10-16T03:41:24+00:00 Passage: The aggressive online and real-life marketing campaigns paid off. The group reported $76 million in subscription revenue in 2021, compared to nearly..."
+        }
+      ],
+      "citations": [
+        {
+          "doc_id": "doc_045",
+          "title": "Here’s how Rainforest, a budding Stripe rival, aims to win over software companies",
+          "source": "TechCrunch",
+          "published_at": "2023-10-08T14:16:01+00:00",
+          "url": "https://techcrunch.com/2023/10/08/heres-how-rainforest-an-atlanta-fintech-startup-and-stripe-rival-aims-to-win-over-software-companies/"
+        },
+        {
+          "doc_id": "doc_007",
+          "title": "How the conspiracy-fueled Epoch Times went mainstream and made millions",
+          "source": "Hacker News",
+          "published_at": "2023-10-16T03:41:24+00:00",
+          "url": "https://www.nbcnews.com/news/us-news/epoch-times-falun-gong-growth-rcna111373"
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "MQ11",
+    "question_type": "null_query",
+    "expected_answer": "Insufficient information.",
+    "expected_doc_ids": [],
+    "result": {
+      "query": "Considering the information from a BBC article detailing Sridevi's achievements in the Indian film industry and a Times of India report on her posthumous honors, which single character from a film portrayed by Sridevi has been recognized for its cultural impact and has also been commemorated with a special award after her passing?",
+      "answer": "Could not find sufficient supporting evidence in the document corpus after multiple targeted searches. Please verify whether the required articles are present.",
+      "abstained": true,
+      "total_hops": 6,
+      "latency_ms": 116863,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "search_documents",
+          "args": {
+            "query": "BBC article Sridevi achievements Indian film industry BBC Sridevi cultural impact character",
+            "top_k": 5
+          },
+          "docs_found": [
+            "doc_127",
+            "doc_094"
+          ],
+          "output_preview": "[doc_127] (score=0.4898) | Title: The best movies of 2023 so far | Source: Polygon | Date: 2023-10-07T12:38:36+00:00 Passage: The key to Jawan’s joyful success, though, is Shah Rukh Khan. One of the biggest movie stars in the world, he has returned to blockbuster cinema after a brief hiatus with Pathaan and this movie...."
+        },
+        {
+          "step": 2,
+          "tool": "search_documents",
+          "args": {
+            "query": "BBC Sridevi achievements Indian film industry BBC",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_127",
+            "doc_094",
+            "doc_118"
+          ],
+          "output_preview": "[doc_127] (score=0.4443) | Title: The best movies of 2023 so far | Source: Polygon | Date: 2023-10-07T12:38:36+00:00 Passage: The key to Jawan’s joyful success, though, is Shah Rukh Khan. One of the biggest movie stars in the world, he has returned to blockbuster cinema after a brief hiatus with Pathaan and this movie...."
+        },
+        {
+          "step": 3,
+          "tool": "search_documents",
+          "args": {
+            "query": "BBC Sridevi achievements Indian film industry BBC",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_127",
+            "doc_094",
+            "doc_118"
+          ],
+          "output_preview": "[doc_127] (score=0.4443) | Title: The best movies of 2023 so far | Source: Polygon | Date: 2023-10-07T12:38:36+00:00 Passage: The key to Jawan’s joyful success, though, is Shah Rukh Khan. One of the biggest movie stars in the world, he has returned to blockbuster cinema after a brief hiatus with Pathaan and this movie...."
+        },
+        {
+          "step": 4,
+          "tool": "search_documents",
+          "args": {
+            "query": "Times of India Sridevi posthumous award special award after her death",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_127",
+            "doc_128",
+            "doc_003",
+            "doc_114"
+          ],
+          "output_preview": "[doc_127] (score=0.3147) | Title: The best movies of 2023 so far | Source: Polygon | Date: 2023-10-07T12:38:36+00:00 Passage: The key to Jawan’s joyful success, though, is Shah Rukh Khan. One of the biggest movie stars in the world, he has returned to blockbuster cinema after a brief hiatus with Pathaan and this movie...."
+        },
+        {
+          "step": 5,
+          "tool": "search_documents",
+          "args": {
+            "query": "BBC Sridevi",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_018",
+            "doc_036",
+            "doc_101"
+          ],
+          "output_preview": "[doc_018] (score=0.3931) | Title: Where to watch England vs South Africa: Live stream, TV channel, lineups, odds for 2023 Rugby World Cup semifinal | Source: Sporting News | Date: 2023-10-20T22:00:05+00:00 Passage: Here are the kick-off times for this game around the world:  Location Date Time USA Sat, Oct. 21 3:00 p.m..."
+        },
+        {
+          "step": 6,
+          "tool": "search_documents",
+          "args": {
+            "query": "\"Sridevi\" \"BBC\" article",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_036",
+            "doc_131",
+            "doc_043",
+            "doc_022",
+            "doc_101"
+          ],
+          "output_preview": "[doc_036] (score=0.3313) | Title: ChatGPT: Everything you need to know about the AI-powered chatbot | Source: TechCrunch | Date: 2023-09-28T20:03:39+00:00 Passage: South Africa officials investigate if President Cyril Ramaphosa used ChatGPT to write a speech  Following speculation, social media users fed portions of Ra..."
+        }
+      ],
+      "citations": []
+    }
+  },
+  {
+    "query_id": "MQ13",
+    "question_type": "temporal_query",
+    "expected_answer": "Yes",
+    "expected_doc_ids": [
+      "doc_008",
+      "doc_009"
+    ],
+    "result": {
+      "query": "After the TechCrunch report on October 7, 2023, concerning Dave Clark's comments on Flexport, and the subsequent TechCrunch article on October 30, 2023, regarding Ryan Petersen's actions at Flexport, was there a change in the nature of the events reported?",
+      "answer": "Could not find sufficient supporting evidence in the document corpus after multiple targeted searches. Please verify whether the required articles are present.",
+      "abstained": true,
+      "total_hops": 6,
+      "latency_ms": 96883,
+      "steps": [
+        {
+          "step": 1,
+          "tool": "search_documents",
+          "args": {
+            "query": "TechCrunch October 7 2023 Dave Clark comments Flexport",
+            "top_k": 5
+          },
+          "docs_found": [
+            "doc_009",
+            "doc_089"
+          ],
+          "output_preview": "[doc_009] (score=0.4657) | Title: Cruise hits the brakes on driverless, UAW makes progress and more EV backpedaling | Source: TechCrunch | Date: 2023-10-30T10:15:24+00:00 Passage: — Rebecca Bellan  Deal of the week  Well this is a fun one.  Flexport is in talks to acquire the technology of Convoy, the once buzzy digita..."
+        },
+        {
+          "step": 2,
+          "tool": "search_documents",
+          "args": {
+            "query": "October 7 2023 TechCrunch Dave Clark Flexport",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_114",
+            "doc_089",
+            "doc_124"
+          ],
+          "output_preview": "[doc_114] (score=0.4512) | Title: The future of DC movies in 2022 and beyond | Source: Polygon | Date: 2023-10-24T15:00:36+00:00 Passage: 2025  Superman: Legacy: July 11  ---  [doc_089] (score=0.428) | Title: A comprehensive list of 2023 tech layoffs | Source: TechCrunch | Date: 2023-09-28T20:04:20+00:00 Passage: Meesh..."
+        },
+        {
+          "step": 3,
+          "tool": "search_documents",
+          "args": {
+            "query": "\"Dave Clark\" Flexport \"TechCrunch\" \"October 7\" 2023",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_089",
+            "doc_009"
+          ],
+          "output_preview": "[doc_089] (score=0.4644) | Title: A comprehensive list of 2023 tech layoffs | Source: TechCrunch | Date: 2023-09-28T20:04:20+00:00 Passage: Stack Overflow  Laid off 28% of its staff, more than likely impacting 100 people, the Prosus-owned company announced October 16.  Bandcamp  Eliminated 50% of its staff on October 1..."
+        },
+        {
+          "step": 4,
+          "tool": "search_documents",
+          "args": {
+            "query": "\"Oct 7\" 2023 TechCrunch Flexport Dave Clark",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_009",
+            "doc_089"
+          ],
+          "output_preview": "[doc_009] (score=0.4041) | Title: Cruise hits the brakes on driverless, UAW makes progress and more EV backpedaling | Source: TechCrunch | Date: 2023-10-30T10:15:24+00:00 Passage: — Rebecca Bellan  Deal of the week  Well this is a fun one.  Flexport is in talks to acquire the technology of Convoy, the once buzzy digita..."
+        },
+        {
+          "step": 5,
+          "tool": "search_documents",
+          "args": {
+            "query": "\"Oct 7\" \"TechCrunch\" \"Flexport\" \"Dave Clark\"",
+            "top_k": 10
+          },
+          "docs_found": [
+            "doc_009",
+            "doc_089",
+            "doc_008"
+          ],
+          "output_preview": "[doc_009] (score=0.4211) | Title: Cruise hits the brakes on driverless, UAW makes progress and more EV backpedaling | Source: TechCrunch | Date: 2023-10-30T10:15:24+00:00 Passage: — Rebecca Bellan  Deal of the week  Well this is a fun one.  Flexport is in talks to acquire the technology of Convoy, the once buzzy digita..."
+        },
+        {
+          "step": 6,
+          "tool": "read_document",
+          "args": {
+            "doc_id": "doc_008"
+          },
+          "docs_found": [
+            "doc_008"
+          ],
+          "output_preview": "[doc_008] Title: Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier Source: TechCrunch | Published: 2023-10-07T20:15:26+00:00 | Category: technology URL: https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-ti..."
+        }
+      ],
+      "citations": []
+    }
+  }
+]
