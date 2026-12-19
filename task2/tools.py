@@ -107,25 +107,30 @@ class MultiHopDocumentStore:
             convert_to_numpy=True,
             show_progress_bar=False,
         ).astype("float32")
-        scores, indices = self.index.search(q_vec, min(top_k, len(self.chunks)))
+        scores, indices = self.index.search(q_vec, min(top_k * 4, len(self.chunks)))
+        q_lower = query.lower()
         results = []
-        for rank, (idx, score) in enumerate(zip(indices[0], scores[0]), start=1):
+        for idx, score in zip(indices[0], scores[0]):
             if idx < 0:
                 continue
             c = self.chunks[int(idx)]
+            boost = 0.12 if c.source and c.source.lower() in q_lower else 0.0
             results.append(
                 {
-                    "rank": rank,
                     "doc_id": c.doc_id,
                     "chunk_id": c.chunk_id,
                     "title": c.title,
                     "source": c.source,
                     "published_at": c.published_at,
-                    "score": round(float(score), 4),
+                    "score": round(float(score) + boost, 4),
                     "text": c.text,
                 }
             )
-        return results
+        results.sort(key=lambda r: r["score"], reverse=True)
+        top_results = results[:top_k]
+        for rank, item in enumerate(top_results, start=1):
+            item["rank"] = rank
+        return top_results
 
     def get_document(self, doc_id: str) -> Optional[Dict]:
         return self.docs_by_id.get(doc_id.strip())
@@ -137,22 +142,23 @@ def get_store() -> MultiHopDocumentStore:
 
 
 @tool
-def search_documents(query: str, top_k: int = 4) -> str:
+def search_documents(query: str, top_k: int = 3) -> str:
     """Search the news article database by semantic meaning.
 
     Use this tool to find articles about specific people, companies, events, or dates.
     For multi-hop questions, call this multiple times with targeted sub-queries.
     """
     store = get_store()
-    hits = store.search(query=query, top_k=max(1, min(top_k, 8)))
+    hits = store.search(query=query, top_k=max(1, min(top_k, 5)))
     if not hits:
         return "No matching passages found."
 
     lines = []
     for h in hits:
+        snippet = h["text"][:380].strip()
         lines.append(
-            f"[{h['doc_id']}] (score={h['score']}) | Title: {h['title']} | Source: {h['source']} | Date: {h['published_at']}\n"
-            f"Passage: {h['text']}"
+            f"[{h['doc_id']}] (score={h['score']}) | {h['title']} ({h['source']}, {h['published_at']})\n"
+            f"Passage: {snippet}"
         )
     return "\n\n---\n\n".join(lines)
 
@@ -167,7 +173,7 @@ def read_document(doc_id: str) -> str:
     doc = store.get_document(doc_id)
     if not doc:
         return f"Document '{doc_id}' not found."
-    body = doc["body"][:4000]
+    body = doc["body"][:1600]
     return (
         f"[{doc['doc_id']}] Title: {doc['title']}\n"
         f"Source: {doc['source']} | Published: {doc['published_at']} | Category: {doc['category']}\n"

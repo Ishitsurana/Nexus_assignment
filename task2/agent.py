@@ -23,7 +23,7 @@ SYSTEM_PROMPT = """You are an AI Investigation Agent answering multi-hop questio
 HOW TO INVESTIGATE:
 1. Analyze the user's question and break it into sub-questions or key entities.
 2. Call `search_documents` to find initial clues.
-3. If the first search reveals a bridging entity, person, company, date, or event, perform FOLLOW-UP `search_documents` calls (or `read_document` on a promising `doc_XXX`) to gather all missing pieces across documents.
+3. If the first search reveals a bridging entity, person, company, date, or event, perform FOLLOW-UP `search_documents` calls (or `read_document` on a promising `doc_XXX`) to gather all missing pieces across documents. Never repeat the same or nearly identical search query twice.
 4. Combine facts ONLY from the retrieved documents. Never rely on outside knowledge or guess.
 5. Cite every factual claim inline using exact bracketed IDs like [doc_001] or [doc_042].
 6. ABSTENTION: Perform at most 3–4 searches. If after 2–3 targeted searches you do not find relevant articles, STOP searching immediately and begin your final response with `INSUFFICIENT_EVIDENCE:` followed by a clear explanation of what could not be verified."""
@@ -70,7 +70,9 @@ def build_investigation_graph():
         model=settings.groq_model,
         api_key=settings.groq_api_key,
         temperature=0.1,
-        max_tokens=900,
+        max_tokens=700,
+        max_retries=3,
+        reasoning_effort="low",
     ).bind_tools(INVESTIGATION_TOOLS)
 
     def agent_node(state: MessagesState):

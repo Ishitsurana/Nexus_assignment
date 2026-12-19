@@ -13,7 +13,7 @@ load_dotenv(ROOT_DIR / ".env")
 @dataclass(frozen=True)
 class Task2Settings:
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
-    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    groq_model: str = os.getenv("TASK2_GROQ_MODEL", "openai/gpt-oss-20b")
     embedding_model: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     data_dir: Path = TASK2_DIR / "data"
     index_dir: Path = TASK2_DIR / "data" / "index"
