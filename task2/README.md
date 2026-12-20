@@ -2,7 +2,7 @@
 
 A LangGraph agent that investigates questions across news articles. It searches the MultiHop-RAG subset, reads promising documents and combines the retrieved evidence into a cited response. The dashboard exposes the tool trace and source articles for inspection.
 
-[Watch the demo video](https://drive.google.com/file/d/17_g_sqyeVNYYWxvcZK6BgEoJGCmE85St/view?usp=sharing) · [Repository overview](../README.md) · [Demo recording script](./DEMO_SCRIPT.md) · [Saved sample outputs](./sample_outputs.json)
+[Watch the demo video](https://drive.google.com/file/d/17_g_sqyeVNYYWxvcZK6BgEoJGCmE85St/view?usp=sharing) · [Repository overview](../README.md) · [Saved sample outputs](./sample_outputs.json)
 
 ## Capabilities
 

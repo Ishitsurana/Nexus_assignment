@@ -5,7 +5,7 @@ Two evidence-focused AI applications built for the NexusAI learning phase. Task 
 | Project | What to explore | Documentation |
 | --- | --- | --- |
 | **Task 1 · Evidence-Based AI Research Assistant** | Compare vector, hybrid and reranked retrieval, inspect citations and review benchmark results. | [Task 1 README](./task1/README.md) · [Video walkthrough](https://drive.google.com/file/d/1jFxVBY0fg_mHHdsyGlubT1MklV1gYJGu/view?usp=sharing) |
-| **Task 2 · AI Investigation Agent** | Follow tool calls across documents, inspect source articles and observe how the agent handles missing evidence. | [Task 2 README](./task2/README.md) · [Demo video](https://drive.google.com/file/d/17_g_sqyeVNYYWxvcZK6BgEoJGCmE85St/view?usp=sharing) · [Demo recording script](./task2/DEMO_SCRIPT.md) |
+| **Task 2 · AI Investigation Agent** | Follow tool calls across documents, inspect source articles and observe how the agent handles missing evidence. | [Task 2 README](./task2/README.md) · [Demo video](https://drive.google.com/file/d/17_g_sqyeVNYYWxvcZK6BgEoJGCmE85St/view?usp=sharing) |
 
 ## At a glance
 
@@ -62,8 +62,7 @@ Open the corresponding local UI. Each task README includes evaluation commands a
 │   ├── frontend/      # Investigation dashboard
 │   ├── agent.py       # LangGraph investigation loop
 │   ├── tools.py       # Semantic search and document reading
-│   ├── eval.py        # Sample evaluation runner
-│   └── DEMO_SCRIPT.md
+│   └── eval.py        # Sample evaluation runner
 └── .env.example       # Environment variable template
 ```
 
